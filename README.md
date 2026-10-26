@@ -36,10 +36,10 @@ SillyTavern 的「SP·数据库」可视化前端扩展。在聊天区渲染数�
 
 ## 与数据库版本适配
 
-- **主基线**：TauriTavern（TT 酒馆）`2.3.0` + 数据库 [`shuiyue-cmyk/shujuku-rebuild`](https://github.com/shuiyue-cmyk/shujuku-rebuild)
+- **主基线**：TauriTavern（TT 酒馆）`2.4.0` + 数据库 [`shuiyue-cmyk/shujuku-rebuild`](https://github.com/shuiyue-cmyk/shujuku-rebuild)
 - **次基线**：SillyTavern（ST 酒馆）+ 数据库 [`AlbusKen/shujuku`](https://github.com/AlbusKen/shujuku)
 
-**当前版本 V17.7.5 适配 TT 酒馆 `2.3.0`（`a1855be4`）+ TT 库 `9.10.3`（`93eca17`）/ ST 库 `1.0.0`（`fd91407f`，显示名已改为「龙血玄黄·数据库」）。**
+**当前版本 V17.7.6 适配 TT 酒馆 `2.4.0`（`fff9af03`）+ TT 库 `9.10.3`（`93eca17`）/ ST 库 `1.0.0`（`fd91407f`，显示名已改为「龙血玄黄·数据库」）。**
 
 > ST 库自 `1.0.0` 起**重置了版本号**（此前为 9.x）并更名，故同一仓出现了两条并行的版本序列。
 > 表格里 ST 列写的都是该库**自己 manifest 里的 version**，未做任何换算。
@@ -48,7 +48,7 @@ SillyTavern 的「SP·数据库」可视化前端扩展。在聊天区渲染数�
 
 | 前端版本 | ST 数据库 | TT 数据库（shujuku-rebuild） |
 |---|---|---|
-| V17.7.2 ~ V17.7.5 | 1.0.0（`fd91407f`，更名） | 9.10.3 |
+| V17.7.2 ~ V17.7.6 | 1.0.0（`fd91407f`，更名） | 9.10.3 |
 | V17.6.10 ~ V17.7.1 | 9.2.5 | 9.10.3 |
 | V17.6.5 ~ V17.6.9 | 9.2.5 | 9.6.8 |
 | V17.6.4 | 9.2.5 | 9.6.2 |

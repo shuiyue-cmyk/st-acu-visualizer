@@ -2,7 +2,7 @@
     'use strict';
     
     const SCRIPT_ID = 'acu_visualizer_ui_v20_pagination';
-    const EXT_VERSION = '17.7.5'; // 与 manifest.json version 同步；版本规则：patch 满10进 minor、双满10进 major
+    const EXT_VERSION = '17.7.6'; // 与 manifest.json version 同步；版本规则：patch 满10进 minor、双满10进 major
     const STORAGE_KEY_TABLE_ORDER = 'acu_table_order';
     const STORAGE_KEY_ACTION_ORDER = 'acu_action_order';
     const STORAGE_KEY_ACTIVE_TAB = 'acu_active_tab';
@@ -1641,7 +1641,8 @@
             .acu-embedded-dashboard-container .acu-dash-container { gap: 0 !important; padding: 0 !important; }
                 .acu-embedded-dashboard-container .acu-dash-col { gap: 0 !important; }
                 .acu-embedded-dashboard-container .acu-dash-card { border-radius: 0 !important; box-shadow: none !important; border: none !important; margin: 0 !important; } @media (max-width: 768px) { .acu-embedded-dashboard-container .acu-dash-container { overflow: visible !important; height: auto !important; } } /* 全局隐藏仪表盘卡槽滚动条 (嵌入+悬浮) */ .acu-dash-npc-grid::-webkit-scrollbar, .acu-dash-char-info::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; background: transparent !important; } .acu-dash-npc-grid, .acu-dash-char-info { scrollbar-width: none !important; -ms-overflow-style: none !important; } .acu-theme-aurora .acu-dash-card { background: rgba(30, 41, 59, 0.95) !important; } .acu-theme-starship .acu-dash-card { background: rgba(30, 27, 75, 0.95) !important; } .acu-theme-sky .acu-dash-card { background: rgba(240, 249, 255, 0.95) !important; } 
-                /* TT 增量：移动端 safe area / IME 视口补充；ST 无该变量时退化为 0，不影响布局 */
+                /* TT 2.3.0 及更早：Android 键盘高度补偿。TT 2.4.0 起由原生宿主吃掉键盘、已删除该变量，
+                   此处退化为 0（ST 同理），保留只为老版 TT 用户 */
                 .acu-wrapper { padding-bottom: max(0px, var(--tt-ime-bottom, 0px)); }
                 /* 滚动模式面板宽度不再用 CSS 猜值：由 alignWrapperToMessageColumnNow 与仪表盘/选项
                    同一测量对齐函数写入（planPanelAlignment，inset-3px），此处仅保留盒模型兜底 */
@@ -1720,7 +1721,8 @@
         // 换成「命中即 fault」，不划算。
         // 2.3.0 起该设置已改存 Rust settings（chat-virtualization-state.js:12），
         // 本仓无任何 localStorage 写入，所以这条在现代 TT 上确实不命中；
-        // 且 `__TAURITAVERN__` 由 bootstrap.js:288 装载，早于扩展加载，
+        // 且 `__TAURITAVERN__` 由 bootstrap.js 在主应用模块加载前写入、虚拟化开关在扩展发现前初始化
+        // （2.4.0 script.js 里 initializeChatVirtualization 先于 startOfflineExtensionsDiscovery），
         // 因此「API 完全不在」在 TT 上不可达，在 ST 上则是正确答案（ST 从不虚拟化）。
         try {
             if (typeof localStorage !== 'undefined' && localStorage.getItem('chat_virtualization_enabled') === 'true') return true;
@@ -4214,7 +4216,8 @@ ${allTableNames.map(tName => {
             });
         }
         chatObserversReady = true;
-        // TT 增量：订阅 api.layout 视口/IME 变化，补充 safeInsets；ST 无该 API 时短路
+        // TT 增量：订阅 api.layout 的视口变化重新对齐；ST 无该 API 时短路。
+        // 2.4.0 起它只报告已扣除系统栏/键盘的可用视口（safeInsets/ime 恒 0），仍有用：visualViewport 变化时补一次对齐
         try {
             const layoutApi = (typeof window !== 'undefined' && window.__TAURITAVERN__?.api?.layout);
             if (layoutApi && typeof layoutApi.subscribe === 'function' && !ensureChatObservers._ttLayoutSub) {

@@ -5,7 +5,8 @@
 // 说明性断言防不住这类错误——它们只钉住我已知的东西。
 // 所以这里把**宿主侧的契约**显式写下来，让「碰了哪些面」「边界在哪」变成可回归的东西。
 //
-// 宿主基线：TauriTavern 2.3.0（a1855be4）。
+// 宿主基线：TauriTavern 2.4.0（fff9af03）。2.3.0（a1855be4）→ 2.4.0 之间
+// chat-dom-adapter.js / chat-scroll-adapter.js / bounded-chat-surface.js 零改动，下文行号两版一致。
 // 守的契约：
 //   T-1 消息选择器必须是 `#chat` 的**直属子** `.mes`，与宿主
 //       `chat-dom-adapter.js:7 directMessages()`（`:scope > .mes`）同边界。
