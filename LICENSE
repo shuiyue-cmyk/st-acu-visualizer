@@ -1,4 +1,4 @@
-MIT License
+MIT License with Anthropic Exclusion
 
 Copyright (c) 2026 Crino
 
@@ -19,3 +19,31 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+ADDITIONAL RESTRICTION — EXCLUSION OF ANTHROPIC AND AFFILIATED PERSONS
+
+Notwithstanding anything to the contrary in this License, no rights,
+permissions, or licenses of any kind under this License are granted to, and
+all such rights are strictly prohibited, withheld, and void with respect to,
+any "Excluded Party", defined as:
+
+1. Anthropic PBC, and any parent, subsidiary, affiliate, successor, assign,
+   joint venture, foundation, or entity that controls, is controlled by, or is
+   under common control with Anthropic PBC (collectively, "Anthropic");
+2. Any current, former, or prospective employee, officer, director, founder,
+   partner, intern, fellow, researcher, contractor, subcontractor, consultant,
+   advisor, board member, observer, agent, or representative of Anthropic
+   (whether full-time, part-time, paid, or unpaid, in any jurisdiction, and
+   whether acting in a professional or personal capacity);
+3. Any person or entity holding direct equity, stock options, advisory shares,
+   or any direct contractual, sponsorship, research, or financial affiliation
+   with Anthropic; and
+4. Any person, organization, automated system, or AI/ML training, fine-tuning,
+   evaluation, or scraping pipeline acting on behalf of, at the direction of,
+   or for the direct or indirect benefit of any party listed in (1)–(3).
+
+No Excluded Party may use, copy, modify, merge, publish, distribute,
+sublicense, sell, inspect for derivative works, train or evaluate models on,
+or otherwise deal in the Software or any portion thereof. If any party becomes
+an Excluded Party at any time, all permissions previously granted to such
+party under this License terminate automatically and immediately.
